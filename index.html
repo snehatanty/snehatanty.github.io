@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha Tanty — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#0F1117;
+    --paper-alt:#171A22;
+    --card:#181B24;
+    --ink:#F2EFE9;
+    --ink-soft:#9598A6;
+    --accent:#8B7FFF;
+    --accent2:#FF8B5E;
+    --accent-glow:rgba(139,127,255,0.20);
+    --accent-glow2:rgba(255,139,94,0.14);
+    --accent-soft:#332F55;
+    --line:#262A35;
+    --mono-tag-bg:#1B1E27;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent-soft); color:var(--ink);}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  body::before{
+    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(800px 480px at 10% -8%, var(--accent-glow), transparent 60%),
+      radial-gradient(700px 460px at 100% 10%, var(--accent-glow2), transparent 55%);
+  }
+
+  /* NAV */
+  nav{position:sticky; top:20px; z-index:50;}
+  .nav-inner{
+    max-width:640px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;
+    background:rgba(23,26,34,0.75); backdrop-filter:blur(14px);
+    border:1px solid var(--line); border-radius:100px; padding:10px 10px 10px 22px;
+  }
+  .nav-mark{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--accent); font-weight:500;}
+  .nav-links{display:flex; gap:4px; font-size:13.5px;}
+  .nav-links a{color:var(--ink-soft); padding:8px 14px; border-radius:100px; transition:color .2s, background .2s;}
+  .nav-links a:hover{color:var(--ink); background:rgba(255,255,255,0.06);}
+  .nav-links a:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  /* HERO - bento grid */
+  header.hero{padding:64px 0 40px;}
+  .bento{
+    display:grid; grid-template-columns:1.6fr 1fr; grid-template-rows:auto auto; gap:14px;
+  }
+  .bento-main{
+    grid-row:1 / 3;
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:44px 40px; display:flex; flex-direction:column; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .bento-main::after{
+    content:''; position:absolute; top:-40%; right:-30%; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-glow), transparent 70%); pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent2); margin-bottom:16px; display:flex; align-items:center; gap:9px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--accent2); box-shadow:0 0 10px 2px var(--accent-glow2);}
+  h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(36px, 5vw, 52px);
+    line-height:1.05; letter-spacing:-0.01em; max-width:11ch;
+  }
+  .hero-role{font-family:'IBM Plex Mono', monospace; font-size:13.5px; color:var(--accent); margin-top:14px;}
+  .hero-sub{margin-top:16px; font-size:16px; color:var(--ink-soft); max-width:46ch;}
+  .hero-actions{margin-top:26px; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{font-size:14px; font-weight:600; padding:12px 22px; border-radius:10px; border:1px solid var(--ink); transition:all .2s; cursor:pointer;}
+  .btn-primary{background:var(--accent2); color:#1A0E08; border-color:var(--accent2);}
+  .btn-primary:hover{background:#FFA179; transform:translateY(-1px); box-shadow:0 8px 24px var(--accent-glow2);}
+  .btn-ghost{border-color:var(--line); color:var(--ink); background:transparent;}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .bento-stat{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:24px; display:flex; flex-direction:column; justify-content:center;
+    transition:border-color .2s, transform .2s;
+  }
+  .bento-stat:hover{border-color:var(--accent-soft); transform:translateY(-2px);}
+  .bento-stat .num{font-family:'IBM Plex Mono', monospace; font-size:30px; color:var(--accent); font-weight:500;}
+  .bento-stat:nth-of-type(3) .num{color:var(--accent2);}
+  .bento-stat .label{font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+
+  /* MARQUEE skills */
+  .marquee-wrap{margin-top:14px; border:1px solid var(--line); border-radius:20px; background:var(--card); padding:22px 0; overflow:hidden;}
+  .marquee-row{display:flex; gap:10px; width:max-content; animation:scrollL 32s linear infinite;}
+  .marquee-row.rev{animation:scrollR 32s linear infinite; margin-top:12px;}
+  .marquee-wrap:hover .marquee-row{animation-play-state:paused;}
+  @keyframes scrollL{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @keyframes scrollR{ from{transform:translateX(-50%);} to{transform:translateX(0);} }
+  .skill-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; padding:9px 16px; white-space:nowrap;
+    border:1px solid var(--line); border-radius:100px; background:var(--mono-tag-bg);
+  }
+
+  section{padding:64px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:32px;}
+  .section-head .tag{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);}
+  h2{font-family:'Fraunces', serif; font-weight:600; font-size:26px;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .about-text{max-width:64ch; font-size:16px; color:#C7C5BC;}
+  .about-text p + p{margin-top:14px;}
+
+  /* PROJECT CARDS */
+  .project-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  .pcard{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    transition:border-color .25s, transform .25s;
+  }
+  .pcard:hover{border-color:var(--accent-soft); transform:translateY(-3px);}
+  .pcard-cover{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:2px; background:var(--line);
+  }
+  .pcard-cover img{width:100%; height:180px; object-fit:cover; display:block; cursor:zoom-in;}
+  .pcard-cover-side{display:grid; grid-template-rows:1fr 1fr; gap:2px;}
+  .pcard-cover-side img{height:89px;}
+  .pcard-cover-placeholder{
+    height:180px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--accent-soft), var(--paper-alt));
+    font-family:'Fraunces', serif; font-size:22px; color:var(--ink); opacity:0.5; text-align:center; padding:20px;
+  }
+  .pcard-body{padding:26px 28px;}
+  .pcard-title{font-size:18.5px; font-weight:700;}
+  .pcard-role{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--accent); margin:6px 0 12px;}
+  .pcard-desc{color:var(--ink-soft); font-size:14.5px; max-width:64ch;}
+  .pcard-desc ul{margin-top:10px; padding-left:18px;}
+  .pcard-desc li{margin-bottom:6px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .tag-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; padding:5px 10px;
+    background:var(--mono-tag-bg); color:var(--ink); border-radius:100px; border:1px solid var(--line);
+    transition:border-color .2s, color .2s;
+  }
+  .tag-chip:hover{border-color:var(--accent); color:var(--accent);}
+  .pcard-links{margin-top:16px; display:flex; gap:16px;}
+  .pcard-links a{font-size:13px; font-weight:600; color:var(--accent2);}
+  .pcard-links a:hover{text-decoration:underline;}
+
+  /* INTERNSHIP */
+  .intern-card{border:1px solid var(--line); background:var(--card); border-radius:18px; padding:26px 28px;}
+  .intern-title{font-size:17px; font-weight:700;}
+  .intern-meta{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent2); margin:6px 0 14px;}
+  .intern-card ul{padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  .intern-card li{margin-bottom:6px;}
+
+  /* EDUCATION / CERTS */
+  .row-list{border-top:1px solid var(--line);}
+  .row-item{display:flex; justify-content:space-between; align-items:baseline; padding:16px 4px; border-bottom:1px solid var(--line); gap:20px;}
+  .row-name{font-size:15px; font-weight:600;}
+  .row-detail{font-size:13px; color:var(--ink-soft); margin-top:2px;}
+  .row-score{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--accent); white-space:nowrap;}
+
+  .lead-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .lead-card{border:1px solid var(--line); border-radius:16px; padding:24px; background:var(--card); transition:border-color .2s, transform .2s;}
+  .lead-card:hover{border-color:var(--accent-soft); transform:translateY(-2px);}
+  .lead-card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+  .lead-card p{font-size:14.5px; color:var(--ink-soft);}
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px; padding:44px;
+    display:flex; flex-direction:column; align-items:flex-start; position:relative; overflow:hidden;
+  }
+  .contact-card::after{
+    content:''; position:absolute; bottom:-40%; right:-15%; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-glow2), transparent 70%); pointer-events:none;
+  }
+  .contact-grid{display:flex; flex-wrap:wrap; gap:16px 44px; margin-top:22px;}
+  .contact-item .k{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em;}
+  .contact-item .v{font-size:16px; margin-top:4px; font-weight:600;}
+  .contact-item .v a:hover{color:var(--accent2);}
+
+  footer{padding:30px 0 56px; text-align:center; font-size:12px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace;}
+
+  @media (max-width:760px){
+    .bento{grid-template-columns:1fr;}
+    .bento-main{grid-row:auto;}
+    .pcard-cover{grid-template-columns:1fr;}
+    .pcard-cover-side{grid-template-columns:1fr 1fr; grid-template-rows:none;}
+    .lead-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-inner">
+      <span class="nav-mark">SNEHA.TANTY</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bento">
+      <div class="bento-main">
+        <div class="eyebrow">Open to Full Stack Developer roles</div>
+        <h1>Sneha Tanty</h1>
+        <div class="hero-role">Java · Spring Boot · React · REST APIs · MySQL</div>
+        <p class="hero-sub">Final-year Computer Science graduate with hands-on full stack experience — building REST APIs, designing responsive UIs, and managing relational databases end to end.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+      <div class="bento-stat"><div class="num">86.36%</div><div class="label">GPA · KL University</div></div>
+      <div class="bento-stat"><div class="num">200+</div><div class="label">LeetCode problems solved</div></div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-row">
+        <span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip">Hibernate</span><span class="skill-chip">REST APIs</span><span class="skill-chip">Python</span><span class="skill-chip">Django</span><span class="skill-chip">MySQL</span>
+        <span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip">Hibernate</span><span class="skill-chip">REST APIs</span><span class="skill-chip">Python</span><span class="skill-chip">Django</span><span class="skill-chip">MySQL</span>
+      </div>
+      <div class="marquee-row rev">
+        <span class="skill-chip">React</span><span class="skill-chip">JavaScript</span><span class="skill-chip">HTML/CSS</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">Git</span><span class="skill-chip">Postman</span><span class="skill-chip">PostgreSQL</span>
+        <span class="skill-chip">React</span><span class="skill-chip">JavaScript</span><span class="skill-chip">HTML/CSS</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">Git</span><span class="skill-chip">Postman</span><span class="skill-chip">PostgreSQL</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="tag">01</span><h2>About</h2></div>
+    <div class="about-text">
+      <p>I'm a final-year B.Tech Computer Science & Engineering student at KL University, Vijayawada, with hands-on full stack experience across Java, Spring Boot, React, and MySQL. I like the full loop of a feature — designing the REST API, wiring it to a clean UI, and making sure the data underneath holds up.</p>
+      <p>Beyond coursework, I organized Code4Change, an all-India hackathon with 100+ participants, and I've solved 200+ DSA problems on LeetCode. I'm currently looking for full stack or Java/backend roles where I can keep building things people actually use.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="tag">02</span><h2>Projects</h2></div>
+
+    <div class="project-grid">
+      <div class="pcard reveal">
+        <div class="pcard-cover">
+          <img src="notification-dashboard-1.png" alt="Notification system dashboard" onclick="window.open(this.src)">
+          <div class="pcard-cover-side">
+            <img src="notification-dashboard-2.png" alt="Event log" onclick="window.open(this.src)">
+            <img src="notification-email-proof.png" alt="Email delivery proof" onclick="window.open(this.src)">
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-title">Distributed Notification System</div>
+          <div class="pcard-role">2026 · Solo project · 4 weeks</div>
+          <div class="pcard-desc">
+            A production-style notification service built to handle real delivery failure modes, not just the happy path.
+            <ul>
+              <li>Asynchronous message processing with RabbitMQ, decoupling ingestion from delivery</li>
+              <li>Redis-backed rate limiting to protect downstream providers</li>
+              <li>Real email delivery via SendGrid, with MySQL for persistence</li>
+              <li>React dashboard for monitoring delivery status in real time</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag-chip">Spring Boot</span><span class="tag-chip">RabbitMQ</span><span class="tag-chip">Redis</span>
+            <span class="tag-chip">MySQL</span><span class="tag-chip">React</span><span class="tag-chip">SendGrid</span>
+          </div>
+          <div class="pcard-links"><a href="https://github.com/snehatanty/notification-system" target="_blank" rel="noopener">View on GitHub →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-cover-placeholder">Real-Time Poll Rooms</div>
+        <div class="pcard-body">
+          <div class="pcard-title">Real-Time Poll Rooms</div>
+          <div class="pcard-role">2026 · Solo project</div>
+          <div class="pcard-desc">
+            A full stack real-time polling app with live vote updates and built-in anti-abuse mechanisms, deployed on Railway.
+            <ul>
+              <li>Real-time vote updates via WebSocket (STOMP + SockJS)</li>
+              <li>Shareable poll links with optional expiration time</li>
+              <li>IP-based and record-based restrictions to prevent duplicate voting</li>
+              <li>Handles edge cases: expired polls, invalid options, minimum-option validation</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag-chip">Spring Boot</span><span class="tag-chip">Spring Data JPA</span><span class="tag-chip">MySQL</span>
+            <span class="tag-chip">WebSocket</span><span class="tag-chip">Railway</span>
+          </div>
+          <div class="pcard-links">
+            <a href="https://github.com/snehatanty/real-time-poll-rooms" target="_blank" rel="noopener">View on GitHub →</a>
+            <a href="https://real-time-poll-rooms-production.up.railway.app/" target="_blank" rel="noopener">Live demo →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-cover-placeholder">Workshop Management System</div>
+        <div class="pcard-body">
+          <div class="pcard-title">Workshop Management System</div>
+          <div class="pcard-role">2025 · Solo project</div>
+          <div class="pcard-desc">
+            A role-based platform for managing workshop creation, enrollment, and capacity in real time.
+            <ul>
+              <li>Designed REST APIs for Admin/User role management, workshop creation, and enrollment</li>
+              <li>Built seat-capacity validation to prevent overbooking under concurrent requests</li>
+              <li>Handled 100+ simulated enrollments while maintaining strong data integrity and clean, maintainable code</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag-chip">Java</span><span class="tag-chip">Spring Boot</span><span class="tag-chip">JPA</span>
+            <span class="tag-chip">Hibernate</span><span class="tag-chip">MySQL</span><span class="tag-chip">REST APIs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-cover-placeholder">Automobile Service Management System</div>
+        <div class="pcard-body">
+          <div class="pcard-title">Automobile Service Management System</div>
+          <div class="pcard-role">2024 · Solo project</div>
+          <div class="pcard-desc">
+            A full stack vehicle service booking system covering the complete booking lifecycle.
+            <ul>
+              <li>Built authentication and role-based dashboards for customers and service staff</li>
+              <li>Implemented UUID-based booking tracking from Pending through Completed</li>
+              <li>Django backend paired with an HTML/CSS/JS frontend</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag-chip">Python</span><span class="tag-chip">Django</span><span class="tag-chip">SQLite</span>
+            <span class="tag-chip">HTML/CSS</span><span class="tag-chip">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="internship">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="tag">03</span><h2>Internship</h2></div>
+    <div class="intern-card">
+      <div class="intern-title">Web Development Intern</div>
+      <div class="intern-meta">AICTE Virtual Internship · Remote · 2024</div>
+      <ul>
+        <li>Created responsive web pages using HTML, CSS, and JavaScript, improving UI accessibility across devices</li>
+        <li>Built interactive UI components that increased user engagement by 20%</li>
+        <li>Optimised SQL queries to reduce response times</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="tag">04</span><h2>Certifications & Achievements</h2></div>
+    <div class="row-list">
+      <div class="row-item"><div><div class="row-name">AI Associate</div><div class="row-detail">Salesforce</div></div><div class="row-score">SF-AI</div></div>
+      <div class="row-item"><div><div class="row-name">Oracle Cloud Infrastructure</div><div class="row-detail">Oracle</div></div><div class="row-score">OCI</div></div>
+      <div class="row-item"><div><div class="row-name">Certified Enterprise Application Developer</div><div class="row-detail">Red Hat</div></div><div class="row-score">RHCEAD</div></div>
+      <div class="row-item"><div><div class="row-name">SQL and Relational Databases 101 (DB0101EN)</div><div class="row-detail">Cognitive Class / IBM Skills Network · June 2026</div></div><div class="row-score">IBM-SQL</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="tag">05</span><h2>Education</h2></div>
+    <div class="row-list">
+      <div class="row-item"><div><div class="row-name">B.Tech in Computer Science & Engineering</div><div class="row-detail">K L University, Vijayawada · 2022 – Present</div></div><div class="row-score">86.36%</div></div>
+      <div class="row-item"><div><div class="row-name">Class XII</div><div class="row-detail">Deepika E.M. School, Rourkela · 2021</div></div><div class="row-score">71%</div></div>
+      <div class="row-item"><div><div class="row-name">Class X</div><div class="row-detail">Deepika E.M. School, Rourkela · 2019</div></div><div class="row-score">81%</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="tag">06</span><h2>Leadership</h2></div>
+    <div class="lead-grid reveal">
+      <div class="lead-card"><h3>Code4Change</h3><p>Organized an all-India hackathon with 100+ participants — end-to-end event coordination, logistics, and team leadership.</p></div>
+      <div class="lead-card"><h3>200+ LeetCode Problems</h3><p>Consistent, self-driven practice across data structures and algorithms — the foundation for writing clean, efficient code under pressure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="tag">07</span><h2>Contact</h2></div>
+    <div class="contact-card">
+      <p style="max-width:50ch; color:var(--ink-soft); font-size:15.5px;">Looking for Full Stack / Java-backend roles. Always open to a conversation.</p>
+      <div class="contact-grid">
+        <div class="contact-item"><div class="k">Email</div><div class="v"><a href="mailto:sneharkl2002@gmail.com">sneharkl2002@gmail.com</a></div></div>
+        <div class="contact-item"><div class="k">Phone</div><div class="v"><a href="tel:+917655831072">+91 76558 31072</a></div></div>
+        <div class="contact-item"><div class="k">GitHub</div><div class="v"><a href="https://github.com/snehatanty" target="_blank" rel="noopener">github.com/snehatanty</a></div></div>
+        <div class="contact-item"><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/sneha-tanty/" target="_blank" rel="noopener">linkedin.com/in/sneha-tanty</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 SNEHA TANTY — BUILT WITH CARE</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
